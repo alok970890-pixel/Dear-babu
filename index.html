@@ -1,0 +1,156 @@
+# Python script to generate romantic interactive HTML with sequential questions & cards
+
+html_content = """
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤️</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+            text-align: center;
+            padding: 50px;
+            margin: 0;
+        }
+        h1, h2 {
+            color: #2c003e;
+        }
+        button {
+            font-size: 1.1em;
+            padding: 10px 25px;
+            margin: 15px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        #yesBtn, .yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+        #noBtn, .noBtn {
+            background-color: #555;
+            color: white;
+        }
+        .card, .question {
+            display: none;
+            margin-top: 40px;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0px 0px 20px rgba(0,0,0,0.3);
+            animation: fadeIn 1.5s;
+        }
+        .card h2 {
+            color: #e60073;
+        }
+        .card p {
+            color: #333;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+        .heart {
+            font-size: 40px;
+            color: red;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Question 1 -->
+    <div id="q1" class="question" style="display:block;">
+        <h1>Question 1: Do you love me? ❤️</h1>
+        <button class="yesBtn" onclick="showCard('card1')">Yes 💕</button>
+        <button class="noBtn" onclick="tryAgain()">No 😅</button>
+    </div>
+
+    <!-- Card 1 -->
+    <div id="card1" class="card">
+        <div class="heart">❤️❤️❤️</div>
+        <h2>My Love Card For You 💌</h2>
+        <p>
+            You may have many choices in life,<br>
+            but for me, there’s only one — <b>You</b>. 💖<br>
+            Forever and always, you are my everything. 🌹
+        </p>
+        <button onclick="nextStep('q2')">Next ➡️</button>
+    </div>
+
+    <!-- Question 2 -->
+    <div id="q2" class="question">
+        <h2>I wrote a poem for you ✍️💞</h2>
+        <p>Do you want to read it, my love?</p>
+        <button class="yesBtn" onclick="showCard('card2')">Yes, show me 💖</button>
+        <button class="noBtn" onclick="tryAgain()">No 😅</button>
+    </div>
+
+    <!-- Poem Cards -->
+    <div id="card2" class="card">
+        <p>📖 Even when your words hide the truth,<br>
+        and your smile drifts to other faces…<br>
+        my love does not fade,<br>
+        it grows, stubborn and endless. ❤️</p>
+        <button onclick="nextStep('card3')">Next ➡️</button>
+    </div>
+
+    <div id="card3" class="card">
+        <p>🌹 I love you beyond your flaws,<br>
+        beyond the shadows of your lies,<br>
+        for my heart knows only one name — <b>your's Jigyasa ❤️</b></p>
+        <button onclick="nextStep('card4')">Next ➡️</button>
+    </div>
+
+    <div id="card4" class="card">
+        <p>💔 Yet, beloved, hear my silence:<br>
+        it hurts when you walk away,<br>
+        when you offer pieces of your soul<br>
+        to strangers I cannot see.</p>
+        <button onclick="nextStep('card5')">Next ➡️</button>
+    </div>
+
+    <div id="card5" class="card">
+        <p>💞 Stay close, stay true,<br>
+        for you are my forever dream. ✨<br>
+        I don’t seek perfection,<br>
+        only you, and the promise<br>
+        that I’ll never lose you. ❤️</p>
+        <div class="heart">❤️❤️❤️</div>
+    </div>
+
+    <script>
+        function tryAgain() {
+            alert("Oops 😘! Wrong answer. Try again 💕");
+        }
+        function showCard(id) {
+            hideAll();
+            document.getElementById(id).style.display = 'block';
+        }
+        function nextStep(nextId) {
+            hideAll();
+            document.getElementById(nextId).style.display = 'block';
+        }
+        function hideAll() {
+            document.querySelectorAll('.card, .question').forEach(c => c.style.display = 'none');
+        }
+    </script>
+</body>
+</html>
+"""
+
+# Save to file
+with open("love_story_cards.html", "w", encoding="utf-8") as file:
+    file.write(html_content)
+
+print("💖 Sequential romantic HTML page 'love_story_cards.html' created successfully!")
